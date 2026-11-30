@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^4.21.2","jimp":"^0.22.12","multer":"^1.4.5-lts.1"},"description":"Real-estate platform with broker CRM — property listings, map + POIs, leads pipeline, broker messaging","main":"src/server.js","name":"real-estate-crm","scripts":{"start":"node src/server.js","verify":"node test/verify.js"},"version":"1.0.0"}

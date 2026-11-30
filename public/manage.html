@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الإدارة — منصة عقارات</title>
+<link rel="stylesheet" href="/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/">عقارات<span>نا</span></a>
+  <nav class="main">
+    <a href="/">العقارات</a>
+    <a href="/map">الخريطة</a>
+    <a href="/broker">الوسيط</a>
+    <a href="/manage" class="active">الإدارة</a>
+  </nav>
+  <span style="flex:1"></span>
+  <span id="userBox" class="muted"></span>
+</div></header>
+<div class="wrap">
+  <div id="loginCard" class="card login-card">
+    <h2>دخول الإدارة</h2>
+    <label>اسم المستخدم</label><input id="loginUser" placeholder="admin">
+    <label>كلمة المرور</label><input id="loginPass" type="password" placeholder="1234">
+    <p><button class="btn" onclick="doLogin()">دخول</button></p>
+    <p id="loginErr" class="error"></p>
+    <p class="muted">تجريبي: admin / 1234</p>
+  </div>
+
+  <div id="manageView" style="display:none">
+    <h1>لوحة الإدارة</h1>
+    <div class="kpi-strip" id="kpis"></div>
+
+    <div class="card">
+      <h2>المستخدمون</h2>
+      <div id="usersTable"></div>
+      <h4>إضافة مستخدم</h4>
+      <div class="filters">
+        <div><label>الاسم</label><input id="uName"></div>
+        <div><label>اسم المستخدم</label><input id="uUsername"></div>
+        <div><label>البريد</label><input id="uEmail"></div>
+        <div><label>كلمة المرور</label><input id="uPass"></div>
+        <div><label>الدور</label><select id="uRole"><option value="client">عميل</option><option value="broker">وسيط</option><option value="admin">أدمن</option></select></div>
+      </div>
+      <p><button class="btn" onclick="addUser()">إضافة</button> <span id="uMsg" class="muted"></span></p>
+    </div>
+
+    <div class="card">
+      <h2>الوسطاء</h2>
+      <div id="brokersTable"></div>
+    </div>
+
+    <div class="card">
+      <h2>نقاط الاهتمام (POIs)</h2>
+      <div id="poisTable"></div>
+      <h4>إضافة نقطة اهتمام</h4>
+      <div class="filters">
+        <div><label>الاسم</label><input id="poiName"></div>
+        <div><label>النوع</label><select id="poiKind"><option value="school">مدرسة</option><option value="hospital">مستشفى</option><option value="mall">مول</option><option value="metro">مترو</option><option value="park">حديقة</option></select></div>
+        <div><label>المدينة</label><input id="poiCity" value="القاهرة"></div>
+        <div><label>خط العرض</label><input id="poiLat" type="number" step="any"></div>
+        <div><label>خط الطول</label><input id="poiLng" type="number" step="any"></div>
+      </div>
+      <p><button class="btn" onclick="addPoi()">إضافة</button> <span id="poiMsg" class="muted"></span></p>
+    </div>
+  </div>
+</div>
+<footer>منصة عقارات مع CRM للوسيط — مشروع تجريبي كامل.</footer>
+<script src="/manage.js"></script>
+</body>
+</html>

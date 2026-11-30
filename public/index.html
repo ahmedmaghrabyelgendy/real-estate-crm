@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منصة عقارات — ابحث عن عقارك</title>
+<link rel="stylesheet" href="/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/">عقارات<span>نا</span></a>
+  <nav class="main">
+    <a href="/" class="active">العقارات</a>
+    <a href="/map">الخريطة</a>
+    <a href="/broker">الوسيط</a>
+    <a href="/manage">الإدارة</a>
+  </nav>
+  <span style="flex:1"></span>
+  <span id="userBox" class="muted"></span>
+  <button id="loginBtn" class="btn small">تسجيل الدخول</button>
+  <button id="logoutBtn" class="btn small ghost" style="display:none">تسجيل الخروج</button>
+</div></header>
+
+<div class="wrap">
+  <div id="loginCard" class="card login-card" style="display:none">
+    <h2>تسجيل الدخول</h2>
+    <label>اسم المستخدم</label><input id="loginUser" placeholder="مثال: client">
+    <label>كلمة المرور</label><input id="loginPass" type="password" placeholder="مثال: 1111">
+    <p><button class="btn" onclick="doLogin()">دخول</button></p>
+    <p id="loginErr" class="error"></p>
+    <p class="muted">تجريبي: أدمن admin / 1234 — وسيط broker / 2222 — عميل client / 1111</p>
+  </div>
+
+  <div id="listView">
+    <h1>ابحث عن عقارك</h1>
+    <div class="card">
+      <div class="filters">
+        <div><label>المدينة</label><select id="fCity"><option value="">كل المدن</option><option>القاهرة</option><option>الجيزة</option></select></div>
+        <div><label>المنطقة</label><select id="fArea"><option value="">كل المناطق</option><option>المعادي</option><option>مدينة نصر</option><option>مصر الجديدة</option><option>الزمالك</option><option>الجيزة</option><option>الشيخ زايد</option></select></div>
+        <div><label>النوع</label><select id="fType"><option value="">الكل</option><option value="apartment">شقة</option><option value="villa">فيلا</option><option value="office">مكتب</option><option value="land">أرض</option><option value="shop">محل</option></select></div>
+        <div><label>الغرض</label><select id="fPurpose"><option value="">الكل</option><option value="sale">بيع</option><option value="rent">إيجار</option></select></div>
+        <div><label>السعر من (جنيه)</label><input id="fMinPrice" type="number" min="0" placeholder="مثال: 1000000"></div>
+        <div><label>السعر إلى (جنيه)</label><input id="fMaxPrice" type="number" min="0" placeholder="مثال: 5000000"></div>
+        <div><label>غرف نوم (حد أدنى)</label><input id="fBeds" type="number" min="0" placeholder="مثال: 3"></div>
+        <div><label>المساحة (حد أدنى م²)</label><input id="fAreaSqm" type="number" min="0" placeholder="مثال: 120"></div>
+        <div><label>المميزات</label><select id="fFeatures" multiple size="3">
+          <option value="balcony">بلكونة</option><option value="parking">جراج</option><option value="elevator">أسانسير</option>
+          <option value="furnished">مفروش</option><option value="pool">حمام سباحة</option><option value="garden">حديقة</option>
+        </select></div>
+        <div><label>الترتيب</label><select id="fSort"><option value="newest">الأحدث</option><option value="price_asc">السعر: من الأقل</option><option value="price_desc">السعر: من الأعلى</option><option value="area_desc">المساحة: الأكبر</option></select></div>
+      </div>
+      <p style="margin-top:12px">
+        <button class="btn" onclick="loadProps(1)">بحث</button>
+        <button class="btn ghost" onclick="saveSearch()">حفظ هذا البحث</button>
+        <span id="searchInfo" class="muted"></span>
+      </p>
+    </div>
+    <div id="savedBox" class="card" style="display:none">
+      <h3>عمليات البحث المحفوظة</h3>
+      <div id="savedList"></div>
+    </div>
+    <div id="propsGrid" class="grid"></div>
+    <p class="row-between"><span id="pageInfo" class="muted"></span>
+      <span><button class="btn small ghost" id="prevPage" onclick="changePage(-1)">السابق</button>
+      <button class="btn small ghost" id="nextPage" onclick="changePage(1)">التالي</button></span></p>
+  </div>
+
+  <div id="detailView" style="display:none"></div>
+</div>
+
+<footer>منصة عقارات مع CRM للوسيط — مشروع تجريبي كامل.</footer>
+<script src="/app.js"></script>
+</body>
+</html>

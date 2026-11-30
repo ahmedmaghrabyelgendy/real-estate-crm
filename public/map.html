@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الخريطة — منصة عقارات</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/">عقارات<span>نا</span></a>
+  <nav class="main">
+    <a href="/">العقارات</a>
+    <a href="/map" class="active">الخريطة</a>
+    <a href="/broker">الوسيط</a>
+    <a href="/manage">الإدارة</a>
+  </nav>
+</div></header>
+<div class="wrap">
+  <h1>الخريطة التفاعلية</h1>
+  <div class="card">
+    <div class="filters">
+      <div><label>النوع</label><select id="mType"><option value="">الكل</option><option value="apartment">شقة</option><option value="villa">فيلا</option><option value="office">مكتب</option><option value="land">أرض</option><option value="shop">محل</option></select></div>
+      <div><label>الغرض</label><select id="mPurpose"><option value="">الكل</option><option value="sale">بيع</option><option value="rent">إيجار</option></select></div>
+      <div><label>نقاط الاهتمام</label><select id="mPoiKind"><option value="">الكل</option><option value="school">مدارس</option><option value="hospital">مستشفيات</option><option value="mall">مولات</option><option value="metro">مترو</option><option value="park">حدائق</option></select></div>
+    </div>
+    <p style="margin-top:12px"><button class="btn" onclick="loadMap()">تحديث الخريطة</button>
+    <span class="muted">حرّك الخريطة أو كبّرها، ثم اضغط «تحديث» لجلب العقارات في المنطقة الظاهرة.</span></p>
+  </div>
+  <div id="map"></div>
+  <p class="muted">الخريطة من OpenStreetMap عبر Leaflet — تحتاج إنترنت لبلاطات الخريطة.</p>
+</div>
+<footer>منصة عقارات مع CRM للوسيط — مشروع تجريبي كامل.</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/map.js"></script>
+</body>
+</html>
